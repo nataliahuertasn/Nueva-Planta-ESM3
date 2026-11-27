@@ -104,12 +104,11 @@
   }
 
   /* Recorridos de un producto en el escenario activo:
-     actual → [route] · futuro → [route3 en la mega planta (Propuesta 2), route3 repartido
-     entre las plantas de la Propuesta 1] */
+     actual → [route] · futuro → [route3 repartido entre las dos plantas independientes] */
   function routesOf(product) {
     if (state.scenario !== 'futuro') return [product.route || []];
     const r3 = product.route3 || [];
-    return r3.length ? [r3, toThreePlants(r3)] : [];
+    return r3.length ? [toThreePlants(r3)] : [];
   }
 
   /* Propuesta 1: cada paso va a la planta que tiene el proceso; si está en
@@ -147,8 +146,8 @@
   const THREE = ['esm3a', 'esm3b', 'esm3c'];   // Propuesta 1 de ESM 3 (dos plantas independientes)
   function readyPlants() {
     const sc = D.scenarios.find(s => s.id === state.scenario);
-    // ESM 3 muestra las dos propuestas a la vez: Propuesta 1 (dos plantas) y Propuesta 2 (mega planta)
-    const ids = sc.id === 'futuro' ? sc.plants.concat(THREE) : sc.plants;
+    // ESM 3 muestra solo la propuesta de dos plantas independientes
+    const ids = sc.id === 'futuro' ? THREE : sc.plants;
     return ids.map(id => D.plants[id]).filter(p => p && p.status === 'ready');
   }
 
@@ -156,7 +155,7 @@
   function proposalBlock(stage, n, name) {
     const block = h('section', 'proposal-block');
     const title = h('div', 'proposal-title');
-    title.appendChild(h('span', 'proposal-n', 'Propuesta ' + n));
+    if (n) title.appendChild(h('span', 'proposal-n', 'Propuesta ' + n));
     title.appendChild(h('span', 'proposal-name', name));
     block.appendChild(title);
     const row = h('div', 'proposal-plants');
@@ -173,8 +172,7 @@
     stage.style.setProperty('--plants', plants.length || 1);
     const futuro = state.scenario === 'futuro';
     stage.classList.toggle('is-futuro', futuro);
-    const hostTres = futuro ? proposalBlock(stage, 1, 'Dos plantas independientes') : stage;
-    const hostMega = futuro ? proposalBlock(stage, 2, 'Mega planta integrada') : stage;
+    const host3 = futuro ? proposalBlock(stage, null, 'Dos plantas independientes') : stage;
 
     plants.forEach(p => {
       const card = h('section', 'plant-card' + (state.focusPlant && state.focusPlant !== p.id ? ' is-muted' : ''));
@@ -196,7 +194,7 @@
       state.views[p.id] = view;
       wireNodes(view);
 
-      (THREE.includes(p.id) ? hostTres : hostMega).appendChild(card);
+      host3.appendChild(card);
     });
   }
 
@@ -427,12 +425,8 @@
     const grp = h('div', 'print-group');
     grp.appendChild(h('span', 'print-label', 'Imprimir'));
     grp.appendChild(printBtn('todo', 'PDF', futuro
-      ? 'Imprimir las dos propuestas, cada una en su hoja (tabloide horizontal)'
+      ? 'Imprimir las dos plantas independientes (tabloide horizontal)'
       : 'Imprimir la vista actual con los filtros aplicados (tabloide horizontal)', true));
-    if (futuro) {
-      grp.appendChild(printBtn('p1', '1', 'Imprimir solo la Propuesta 1 · dos plantas independientes'));
-      grp.appendChild(printBtn('p2', '2', 'Imprimir solo la Propuesta 2 · mega planta integrada'));
-    }
     nav.appendChild(grp);
   }
 
@@ -471,16 +465,10 @@
         plants, pick: 0, futuro: false
       }];
     }
-    const specs = [];
-    if (which !== 'p2') specs.push({
+    return [{
       title: 'Dos plantas independientes',
-      plants: THREE.map(id => D.plants[id]).filter(p => p && p.status === 'ready'), pick: 1, futuro: true
-    });
-    if (which !== 'p1') specs.push({
-      title: 'Mega planta integrada',
-      plants: [D.plants.esm3], pick: 0, futuro: true
-    });
-    return specs;
+      plants: THREE.map(id => D.plants[id]).filter(p => p && p.status === 'ready'), pick: 0, futuro: true
+    }];
   }
 
   /* Tamaño de papel del trabajo de impresión (tabloide, en la orientación elegida) */

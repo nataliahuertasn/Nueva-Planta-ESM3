@@ -1,7 +1,7 @@
 # ES Metals · Plantas y Procesos
 
 Presentación web interactiva de la distribución de plantas de ES Metals
-(ESM 1, ESM 2 y la planta macro integrada ESM 3) y de los recorridos de
+(ESM 1, ESM 2 y las dos plantas independientes de ESM 3) y de los recorridos de
 cada línea de negocio.
 
 Sitio publicado con GitHub Pages desde la raíz del repositorio (`index.html`).

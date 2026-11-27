@@ -34,7 +34,7 @@ ESM.plants = ESM.plants || {};
     id: 'esm3',
     name: 'ES Metals 3',
     short: 'ESM 3',
-    subtitle: 'Propuesta 2 · planta macro integrada',
+    subtitle: 'Dos plantas independientes',
     status: 'ready',
     note: 'Diagrama de procesos de la planta integrada. Sin escala.',
     canvas: { w: 700, h: 848 },

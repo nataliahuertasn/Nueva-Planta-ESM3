@@ -237,7 +237,6 @@ ESM.data = {
     { scope: 'ACS', text: 'Pintura líquida (Subframe del HPL): confirmar si es un área distinta de Pintura y dónde está' },
     { scope: 'Operación', text: 'Proyección de facturación por línea' },
     { scope: 'ES Metals 2', text: 'Maquinaria sin rótulo individual en el plano: nombres y modelos' },
-    { scope: 'ES Metals 2', text: 'Contorno de la edificación: se usa el marco del plano como perímetro' },
-    { scope: 'ES Metals 3', text: 'Referencia visual de la planta macro integrada' }
+    { scope: 'ES Metals 2', text: 'Contorno de la edificación: se usa el marco del plano como perímetro' }
   ]
 };
