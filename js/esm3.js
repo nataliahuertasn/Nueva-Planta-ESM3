@@ -85,17 +85,19 @@ ESM.plants = ESM.plants || {};
 
   /* =====================================================================
      Propuesta 1 — dos plantas independientes (misma retícula de filas)
-     Planta 1: línea de lámina · Planta 2: línea de perfiles ·
-     Planta 3: línea de lámina HPL. Los procesos compartidos se repiten en
+     ESM 1: línea de lámina · Planta 2: líneas de perfiles y de lámina
+     HPL (dos columnas). Los procesos compartidos se repiten en
      la planta donde tienen más sentido (Soldadura solo en Planta 1).
      ===================================================================== */
-  const PW = X0 + W + X0;   // ancho de cada planta: una sola columna
-  function smallPlant(id, name, boxes) {
+  // ancho de cada planta: una columna por línea (Planta 2 tiene dos)
+  const PW = cols => X0 + (cols - 1) * COLW + W + X0;
+  function smallPlant(id, name, boxes, cols) {
+    const w = PW(cols || 1);
     return {
       id, name: name || 'Planta adicional', short: name, status: 'ready',
       subtitle: 'Propuesta 1 · dos plantas',
       note: 'Distribución conceptual. Sin escala.',
-      canvas: { w: PW, h: 848 }, perimeter: { x: 0, y: 0, w: PW, h: 848 },
+      canvas: { w, h: 848 }, perimeter: { x: 0, y: 0, w, h: 848 },
       annotations: [], areas: boxes
     };
   }
@@ -123,15 +125,13 @@ ESM.plants = ESM.plants || {};
     box('e3-pintura-polvo', 'Pintura en polvo', 0, 8, { double: true }),
     box('e3-sublimado-perfiles', 'Sublimado / perfiles', 0, 9),
     box('e3-ensamble', 'Ensamble', 0, 10, { double: true }),
-    box('e3-logistica', 'Logística', 0, 11, { double: true })
-  ]);
-
-  ESM.plants.esm3c = smallPlant('esm3c', '', [
-    box('e3-almacen-hpl', 'Almacén / lámina HPL', 0, 0),
-    box('e3-sierra-vertical', 'Sierra vertical', 0, 1),
-    box('e3-cnc-lamina-hpl', 'Mecanizado CNC / lámina', 0, 4),
-    box('e3-planks', 'Mecanizado / planks', 0, 5),
-    box('e3-ensamble-hpl', 'Ensamble', 0, 10, { double: true }),
-    box('e3-logistica-hpl', 'Logística', 0, 11, { double: true })
-  ]);
+    box('e3-logistica', 'Logística', 0, 11, { double: true }),
+    /* segunda columna de Planta 2: línea de lámina HPL */
+    box('e3-almacen-hpl', 'Almacén / lámina HPL', 1, 0),
+    box('e3-sierra-vertical', 'Sierra vertical', 1, 1),
+    box('e3-cnc-lamina-hpl', 'Mecanizado CNC / lámina', 1, 4),
+    box('e3-planks', 'Mecanizado / planks', 1, 5),
+    box('e3-ensamble-hpl', 'Ensamble', 1, 10, { double: true }),
+    box('e3-logistica-hpl', 'Logística', 1, 11, { double: true })
+  ], 2);
 })();

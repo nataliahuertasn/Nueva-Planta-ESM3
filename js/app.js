@@ -143,7 +143,7 @@
   }
 
   /* ---------- Escenario: plantas listas del escenario activo ---------- */
-  const THREE = ['esm3a', 'esm3b', 'esm3c'];   // Propuesta 1 de ESM 3 (dos plantas independientes)
+  const THREE = ['esm3a', 'esm3b'];   // ESM 3: dos plantas independientes (Planta 2 con dos columnas)
   function readyPlants() {
     const sc = D.scenarios.find(s => s.id === state.scenario);
     // ESM 3 muestra solo la propuesta de dos plantas independientes
