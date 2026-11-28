@@ -8,7 +8,7 @@
 /* Si el navegador guarda una copia vieja de esta página, se compara con la
    versión publicada (version.txt, sin caché) y se recarga la actual. */
 (function () {
-  var ESM_VERSION = '20261128072314';
+  var ESM_VERSION = '20261128073832';
   if (!window.fetch || location.protocol === 'file:') return;
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.text() : ''; })
@@ -23,7 +23,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/app.css?v=20261128072314">
+<link rel="stylesheet" href="css/app.css?v=20261128073832">
 </head>
 <body>
 <!-- BODY-START -->
@@ -47,12 +47,12 @@
 
 </div>
 <!-- BODY-END -->
-<script src="js/esm1.js?v=20261128072314"></script>
-<script src="js/esm2.js?v=20261128072314"></script>
-<script src="js/esm3.js?v=20261128072314"></script>
-<script src="js/data.js?v=20261128072314"></script>
-<script src="js/render.js?v=20261128072314"></script>
-<script src="js/flow.js?v=20261128072314"></script>
-<script src="js/app.js?v=20261128072314"></script>
+<script src="js/esm1.js?v=20261128073832"></script>
+<script src="js/esm2.js?v=20261128073832"></script>
+<script src="js/esm3.js?v=20261128073832"></script>
+<script src="js/data.js?v=20261128073832"></script>
+<script src="js/render.js?v=20261128073832"></script>
+<script src="js/flow.js?v=20261128073832"></script>
+<script src="js/app.js?v=20261128073832"></script>
 </body>
 </html>
