@@ -594,3 +594,41 @@ button { font: inherit; color: inherit; }
   .print-page .flow-badge, .print-page .flow-head { opacity: 1 !important; }
   .print-page .node { animation: none !important; }
 }
+
+/* =====================================================================
+   Tableta y celular (va al final: manda sobre las reglas de arriba)
+   ===================================================================== */
+@media (max-width: 1100px) {
+  .app, .main, .stage { min-width: 0; max-width: 100vw; }   /* nada más ancho que la pantalla */
+  /* fila 1: logo + PDF · fila 2: líneas de negocio · fila 3: ESM 1 / 2 / 3 */
+  .topbar { grid-template-columns: 1fr auto; gap: 10px 16px; padding: 10px 16px; }
+  .topbar .brand { grid-column: 1; grid-row: 1; }
+  .topbar .print-nav { grid-column: 2; grid-row: 1; }
+  .topbar .lines-block { grid-column: 1 / -1; grid-row: 2; }
+  .topbar .scenario-nav {
+    grid-column: 1 / -1; grid-row: 3; display: flex;
+    border-left: 0; padding-left: 0;
+  }
+}
+@media (max-width: 720px) {
+  .brand-logo { height: 24px; }
+  .topbar .lines-block { gap: 6px 10px; }
+  .topbar .scenario-nav { display: flex; }               /* antes se ocultaba */
+  .nav-row { display: flex; gap: 6px; width: 100%; }
+  .nav-row .nav-plant {                                  /* botones grandes, fáciles de tocar */
+    flex: 1; justify-content: center; padding: 8px 0; font-size: 15px;
+    border-color: var(--line-strong); background: var(--surface);
+  }
+  .nav-row .nav-plant.is-active { border-color: var(--blue-dark); background: var(--blue-tint); }
+  .nav-row .nav-plant.is-muted { border-color: var(--line); }
+  .print-label { display: none; }
+
+  /* ESM 3: las plantas una debajo de otra, sin desbordar la pantalla */
+  .stage.is-futuro { display: block; }
+  .stage.is-futuro .proposal-plants { flex-direction: column; gap: 28px; }
+  .stage.is-futuro .plant-card { width: 100%; }
+  .stage.is-futuro .plant-host {
+    width: 100%; max-width: var(--cw) !important; height: auto !important;
+    margin: 0 auto; aspect-ratio: var(--ratio);
+  }
+}

@@ -47,7 +47,8 @@
         }
         b.addEventListener('click', () => {
           if (sc.id === state.scenario && sc.plants.length > 1) state.focusPlant = state.focusPlant === pid ? null : pid;
-          else { state.scenario = sc.id; state.focusPlant = null; }
+          // al salir de ESM 3 queda resaltada la planta que se tocó (ESM 1 o ESM 2)
+          else { state.scenario = sc.id; state.focusPlant = sc.plants.length > 1 ? pid : null; }
           render();
         });
         row.appendChild(b);
@@ -189,6 +190,7 @@
       const host = h('div', 'plant-host');
       host.style.setProperty('--ratio', p.canvas.w + ' / ' + p.canvas.h);
       host.dataset.ratio = p.canvas.w / p.canvas.h;
+      host.style.setProperty('--cw', p.canvas.w + 'px');   // ancho natural (tope en celular)
       card.appendChild(host);
       const view = ESM.renderPlant(p, host);
       state.views[p.id] = view;
